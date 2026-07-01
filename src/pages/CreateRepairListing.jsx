@@ -1,0 +1,208 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const skillOptions = [
+  "Electronics",
+  "Furniture",
+  "Tailoring",
+  "Plumbing",
+  "Appliances",
+  "Woodwork",
+  "Painting",
+  "Other",
+];
+
+export default function CreateRepairListing() {
+  const navigate = useNavigate();
+  const [form, setForm] = useState({
+    title: "",
+    description: "",
+    skills: [],
+    price_range_min: "",
+    price_range_max: "",
+    location: "",
+    market_date: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const toggleSkill = (skill) => {
+    setForm((prev) => ({
+      ...prev,
+      skills: prev.skills.includes(skill)
+        ? prev.skills.filter((s) => s !== skill)
+        : [...prev.skills, skill],
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // TODO: replace with real API call when Member 3 builds the backend
+    console.log("Repair listing to submit:", {
+      ...form,
+      skills: form.skills.join(", "),
+    });
+    setSubmitted(true);
+  };
+
+  if (submitted) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="bg-white rounded-2xl shadow p-10 text-center max-w-sm">
+          <p className="text-5xl mb-4">🎉</p>
+          <h2 className="text-xl font-bold text-gray-800 mb-2">
+            Listing Submitted!
+          </h2>
+          <p className="text-gray-500 text-sm mb-6">
+            Your repair service will be live once the backend is connected.
+          </p>
+          <button
+            onClick={() => navigate("/repair")}
+            className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
+          >
+            Back to Repair Marketplace
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+
+      <div className="max-w-xl mx-auto px-4 py-8">
+        <h2 className="text-2xl font-bold text-gray-800 mb-1">
+          List Your Repair Service
+        </h2>
+        <p className="text-gray-500 mb-6">
+          Tell the community what you can fix at Sunday's market
+        </p>
+
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white rounded-2xl shadow p-6 space-y-4"
+        >
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Service Title
+            </label>
+            <input
+              type="text"
+              name="title"
+              value={form.title}
+              onChange={handleChange}
+              required
+              className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"
+              placeholder="e.g. Electronics & Phone Repair"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Description
+            </label>
+            <textarea
+              name="description"
+              value={form.description}
+              onChange={handleChange}
+              rows={3}
+              className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"
+              placeholder="Describe what you can repair and your experience..."
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Skills (select all that apply)
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {skillOptions.map((skill) => (
+                <button
+                  type="button"
+                  key={skill}
+                  onClick={() => toggleSkill(skill)}
+                  className={`px-3 py-1.5 rounded-full text-sm font-medium border transition ${
+                    form.skills.includes(skill)
+                      ? "bg-green-600 text-white border-green-600"
+                      : "bg-white text-gray-600 border-gray-300 hover:border-green-400"
+                  }`}
+                >
+                  {skill}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Min Price (₹)
+              </label>
+              <input
+                type="number"
+                name="price_range_min"
+                value={form.price_range_min}
+                onChange={handleChange}
+                required
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"
+                placeholder="100"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Max Price (₹)
+              </label>
+              <input
+                type="number"
+                name="price_range_max"
+                value={form.price_range_max}
+                onChange={handleChange}
+                required
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"
+                placeholder="800"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Location
+              </label>
+              <input
+                type="text"
+                name="location"
+                value={form.location}
+                onChange={handleChange}
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"
+                placeholder="e.g. Bangalore"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Market Date
+              </label>
+              <input
+                type="date"
+                name="market_date"
+                value={form.market_date}
+                onChange={handleChange}
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg transition"
+          >
+            Submit Listing
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}

@@ -29,15 +29,7 @@ export default function Marketplace() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white shadow px-6 py-4 flex justify-between items-center">
-        <h1 className="text-xl font-bold text-green-700">SkillCycle</h1>
-        <button
-          onClick={() => navigate("/dashboard")}
-          className="text-sm text-gray-600 hover:text-green-600"
-        >
-          Dashboard
-        </button>
-      </nav>
+      
 
       <div className="max-w-5xl mx-auto px-4 py-8">
         <h2 className="text-2xl font-bold text-gray-800 mb-2">Sunday Market</h2>
@@ -72,7 +64,8 @@ export default function Marketplace() {
             {listings.map((listing) => (
               <div
                 key={listing.id}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md transition"
+                className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md transition cursor-pointer"
+                onClick={() => navigate(`/listings/${listing.id}`)}
               >
                 {listing.image_url ? (
                   <img

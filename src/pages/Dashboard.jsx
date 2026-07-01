@@ -2,60 +2,53 @@ import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 const roleConfig = {
-  browser: {
-    emoji: "👀",
-    label: "Browser",
-    description: "Explore what's coming to this Sunday's market",
-    actions: [
-      { label: "Browse Marketplace", path: "/marketplace", primary: true },
-    ],
-  },
+    browser: {
+      emoji: "👀",
+      label: "Browser",
+      description: "Explore what's coming to this Sunday's market",
+      actions: [
+        { label: "Browse Marketplace", path: "/marketplace", primary: true },
+        { label: "Browse Repair Services", path: "/repair", primary: false },
+        { label: "Browse Skills & Handmade", path: "/skills", primary: false },
+        { label: "View Market Slots", path: "/slots", primary: false },
+        { label: "My Orders", path: "/my-orders", primary: false },
+      ],
+    },
   seller: {
-    emoji: "🛍️",
-    label: "Seller / Creator",
-    description: "Manage your listings and prepare for Sunday",
-    actions: [
-      { label: "Create New Listing", path: "/listings/create", primary: true },
-      { label: "View Marketplace", path: "/marketplace", primary: false },
-      { label: "My Listings", path: "/my-listings", primary: false },
-    ],
-  },
+      emoji: "🛍️",
+      label: "Seller / Creator",
+      description: "Manage your listings and prepare for Sunday",
+      actions: [
+        { label: "Create Market Listing", path: "/listings/create", primary: true },
+        { label: "List My Skill / Handmade", path: "/skills/create", primary: false },
+        { label: "Book a Market Slot", path: "/slots/book", primary: false },
+        { label: "Browse Marketplace", path: "/marketplace", primary: false },
+        { label: "My Listings", path: "/my-listings", primary: false },
+      ],
+    },
   repair_person: {
     emoji: "🔧",
     label: "Repair Person",
     description: "See what needs fixing and offer your services",
     actions: [
-      { label: "Browse Repair Requests", path: "/marketplace", primary: true },
+      { label: "List My Repair Service", path: "/repair/create", primary: true },
+      { label: "Book a Market Slot", path: "/slots/book", primary: false },
+      { label: "Browse Repair Marketplace", path: "/repair", primary: false },
       { label: "My Listings", path: "/my-listings", primary: false },
     ],
   },
 };
 
 export default function Dashboard() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   const config = roleConfig[user?.role] || roleConfig["browser"];
 
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white shadow px-6 py-4 flex justify-between items-center">
-        <h1 className="text-xl font-bold text-green-700">SkillCycle</h1>
-        <div className="flex items-center gap-4">
-          <span className="text-gray-600 text-sm">Hello, {user?.name}</span>
-          <button
-            onClick={handleLogout}
-            className="text-sm bg-red-100 text-red-600 px-4 py-1.5 rounded-lg hover:bg-red-200 transition"
-          >
-            Logout
-          </button>
-        </div>
-      </nav>
+      
 
       <div className="max-w-4xl mx-auto mt-12 px-4">
         {/* Role Card */}

@@ -7,35 +7,37 @@ export default function MyListings() {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchMyListings();
-  }, []);
-
   const fetchMyListings = async () => {
     setLoading(true);
     try {
       const res = await API.get("/api/listings/my/listings");
-      setListings(res.data.listings);
+      setListings(res.data.listings || []);
     } catch (err) {
-      console.error("Failed to fetch listings");
+      console.error("Failed to fetch listings", err);
+      setListings([]);
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchMyListings();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this listing?")) return;
     try {
       await API.delete(`/api/listings/${id}`);
       setListings(listings.filter((l) => l.id !== id));
-    } catch (err) {
+    } catch {
       console.error("Failed to delete");
     }
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
-      
+
 
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-6">

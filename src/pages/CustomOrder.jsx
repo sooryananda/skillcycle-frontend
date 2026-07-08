@@ -32,11 +32,11 @@ export default function CustomOrder() {
     setError("");
 
     try {
-      // TODO: replace with real API call when Member 3 builds backend
-      console.log("Custom order to submit:", {
-        ...form,
-        skill_listing_id: sellerInfo.skill_listing_id,
-        budget: parseFloat(form.budget),
+      await API.post("/api/orders", {
+        listing_id: sellerInfo.skill_listing_id,
+        price: parseFloat(form.budget),
+        description: form.description,
+        meeting_method: "Online",
       });
       setSubmitted(true);
     } catch (err) {

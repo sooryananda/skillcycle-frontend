@@ -1,0 +1,279 @@
+﻿
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\components\Navbar.jsx
+  12:3  error  'Compass' is defined but never used          no-unused-vars
+  14:3  error  'LayoutDashboard' is defined but never used  no-unused-vars
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\context\AuthContext.jsx
+  12:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  10 |     const savedUser = localStorage.getItem("user");
+  11 |     if (savedUser) {
+> 12 |       setUser(JSON.parse(savedUser));
+     |       ^^^^^^^ Avoid calling setState() directly within an effect
+  13 |     }
+  14 |   }, []);
+  15 |  react-hooks/set-state-in-effect
+  42:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-refresh/only-export-components
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\CreateListing.jsx
+  4:10  error  'useAuth' is defined but never used  no-unused-vars
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\Discover.jsx
+   8:5  error  'Compass' is defined but never used   no-unused-vars
+   9:5  error  'BookOpen' is defined but never used  no-unused-vars
+  10:5  error  'Leaf' is defined but never used      no-unused-vars
+  12:5  error  'Undo' is defined but never used      no-unused-vars
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\LandingPage.jsx
+  18:3  error  'TrendingUp' is defined but never used  no-unused-vars
+  20:3  error  'Users' is defined but never used       no-unused-vars
+  24:3  error  'Lock' is defined but never used        no-unused-vars
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\ListingDetail.jsx
+   8:3  error    'User' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     no-unused-vars
+  12:3  error    'Tag' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      no-unused-vars
+  20:3  error    'Shield' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   no-unused-vars
+  97:5  error    Error: Cannot access variable before it is declared
+
+`fetchListing` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+   95 |
+   96 |   useEffect(() => {
+>  97 |     fetchListing();
+      |     ^^^^^^^^^^^^ `fetchListing` accessed before it is declared
+   98 |   }, [id]);
+   99 |
+  100 |   const fetchListing = async () => {
+
+   98 |   }, [id]);
+   99 |
+> 100 |   const fetchListing = async () => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 101 |     try {
+      | ^^^^^^^^^
+> 102 |       const res = await API.get(`/api/listings/${id}`);
+      | ^^^^^^^^^
+> 103 |       setListing(res.data.listing);
+      | ^^^^^^^^^
+> 104 |     } catch (err) {
+      | ^^^^^^^^^
+> 105 |       console.error("Failed to fetch listing", err);
+      | ^^^^^^^^^
+> 106 |     } finally {
+      | ^^^^^^^^^
+> 107 |       setLoading(false);
+      | ^^^^^^^^^
+> 108 |     }
+      | ^^^^^^^^^
+> 109 |   };
+      | ^^^^^ `fetchListing` is declared here
+  110 |
+  111 |   const isOwner = user?.id === listing?.user_id;
+  112 |  react-hooks/immutability
+  98:6  warning  React Hook useEffect has a missing dependency: 'fetchListing'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react-hooks/exhaustive-deps
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\Marketplace.jsx
+  46:30  error    Error: Cannot access variable before it is declared
+
+`fetchListings` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  44 |
+  45 |   useEffect(() => {
+> 46 |     if (activeTab === "buy") fetchListings();
+     |                              ^^^^^^^^^^^^^ `fetchListings` accessed before it is declared
+  47 |   }, [selectedCategory, activeTab]);
+  48 |
+  49 |   const fetchListings = async () => {
+
+  47 |   }, [selectedCategory, activeTab]);
+  48 |
+> 49 |   const fetchListings = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 50 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 51 |     try {
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 59 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 60 |   };
+     | ^^^^^ `fetchListings` is declared here
+  61 |
+  62 |   const handleVerifyUpload = (e) => {
+  63 |     if (e.target.files && e.target.files[0]) {  react-hooks/immutability
+  47:6   warning  React Hook useEffect has a missing dependency: 'fetchListings'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/exhaustive-deps
+  55:14  error    'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 no-unused-vars
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\MyListings.jsx
+  11:5   error  Error: Cannot access variable before it is declared
+
+`fetchMyListings` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+   9 |
+  10 |   useEffect(() => {
+> 11 |     fetchMyListings();
+     |     ^^^^^^^^^^^^^^^ `fetchMyListings` accessed before it is declared
+  12 |   }, []);
+  13 |
+  14 |   const fetchMyListings = async () => {
+
+  12 |   }, []);
+  13 |
+> 14 |   const fetchMyListings = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 15 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 16 |     try {
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 24 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 25 |   };
+     | ^^^^^ `fetchMyListings` is declared here
+  26 |
+  27 |   const handleDelete = async (id) => {
+  28 |     if (!window.confirm("Are you sure you want to delete this listing?")) return;  react-hooks/immutability
+  32:14  error  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             no-unused-vars
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\MyOrders.jsx
+  15:11  error  'user' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   no-unused-vars
+  20:5   error  Error: Cannot access variable before it is declared
+
+`fetchMyOrders` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  18 |
+  19 |   useEffect(() => {
+> 20 |     fetchMyOrders();
+     |     ^^^^^^^^^^^^^ `fetchMyOrders` accessed before it is declared
+  21 |   }, []);
+  22 |
+  23 |   const fetchMyOrders = async () => {
+
+  21 |   }, []);
+  22 |
+> 23 |   const fetchMyOrders = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 24 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 25 |     try {
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 33 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 34 |   };
+     | ^^^^^ `fetchMyOrders` is declared here
+  35 |
+  36 |   return (
+  37 |     <div className="min-h-screen bg-gray-50">  react-hooks/immutability
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\Profile.jsx
+  19:9   error  'navigate' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     no-unused-vars
+  34:5   error  Error: Cannot access variable before it is declared
+
+`fetchProfile` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  32 |
+  33 |   useEffect(() => {
+> 34 |     fetchProfile();
+     |     ^^^^^^^^^^^^ `fetchProfile` accessed before it is declared
+  35 |   }, []);
+  36 |
+  37 |   const fetchProfile = async () => {
+
+  35 |   }, []);
+  36 |
+> 37 |   const fetchProfile = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |     try {
+     | ^^^^^^^^^
+> 39 |       const res = await API.get("/api/auth/profile");
+     ΓÇª
+     | ^^^^^^^^^
+> 50 |     }
+     | ^^^^^^^^^
+> 51 |   };
+     | ^^^^^ `fetchProfile` is declared here
+  52 |
+  53 |   const handleChange = (e) => {
+  54 |     setForm({ ...form, [e.target.name]: e.target.value });  react-hooks/immutability
+  46:14  error  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   no-unused-vars
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\Register.jsx
+  5:72  error  'Eye' is defined but never used  no-unused-vars
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\RepairMarketplace.jsx
+   8:3   error    'Star' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      no-unused-vars
+   9:3   error    'Check' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     no-unused-vars
+  10:3   error    'ShieldCheck' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               no-unused-vars
+  11:3   error    'ChevronRight' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              no-unused-vars
+  14:3   error    'HelpCircle' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                no-unused-vars
+  52:10  error    'loading' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          no-unused-vars
+  55:5   error    Error: Cannot access variable before it is declared
+
+`fetchListings` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  53 |
+  54 |   useEffect(() => {
+> 55 |     fetchListings();
+     |     ^^^^^^^^^^^^^ `fetchListings` accessed before it is declared
+  56 |   }, [user]);
+  57 |
+  58 |   const fetchListings = async () => {
+
+  56 |   }, [user]);
+  57 |
+> 58 |   const fetchListings = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 59 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 60 |     try {
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 72 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 73 |   };
+     | ^^^^^ `fetchListings` is declared here
+  74 |
+  75 |   const filteredListings = listings.filter((l) => {
+  76 |     const matchesCategory = selectedSkill === "All" ||  react-hooks/immutability
+  56:6   warning  React Hook useEffect has a missing dependency: 'fetchListings'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      react-hooks/exhaustive-deps
+
+C:\Sharan\CHRIST\T4\skillcycle-frontend\src\pages\SkillMarketplace.jsx
+  17:5  error    Error: Cannot access variable before it is declared
+
+`fetchListings` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  15 |
+  16 |   useEffect(() => {
+> 17 |     fetchListings();
+     |     ^^^^^^^^^^^^^ `fetchListings` accessed before it is declared
+  18 |   }, [selectedSkill, customOnly, user]);
+  19 |
+  20 |   const fetchListings = async () => {
+
+  18 |   }, [selectedSkill, customOnly, user]);
+  19 |
+> 20 |   const fetchListings = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 22 |     try {
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 38 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 39 |   };
+     | ^^^^^ `fetchListings` is declared here
+  40 |
+  41 |   return (
+  42 |     <div className="min-h-screen bg-gray-50">  react-hooks/immutability
+  18:6  warning  React Hook useEffect has a missing dependency: 'fetchListings'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          react-hooks/exhaustive-deps
+
+Γ£û 38 problems (34 errors, 4 warnings)
+

@@ -1,5 +1,6 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const skillOptions = [
   "Electronics",
@@ -14,6 +15,11 @@ const skillOptions = [
 
 export default function CreateRepairListing() {
   const navigate = useNavigate();
+  const { user, activeRole, switchActiveRole } = useAuth();
+  const isBrowserOnly = activeRole === 'browser';
+  const hasProviderRole = (user?.role && user.role !== 'browser') || (user?.secondary_role && user.secondary_role !== '');
+  const switchTarget = user?.role !== 'browser' ? user?.role : user?.secondary_role;
+
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -62,6 +68,48 @@ export default function CreateRepairListing() {
           <button
             onClick={() => navigate("/repair")}
             className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
+          >
+            Back to Repair Marketplace
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (isBrowserOnly) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+        <div className="bg-white rounded-3xl p-8 border border-gray-200 max-w-md w-full text-center space-y-5 shadow-lg">
+          <div className="w-16 h-16 bg-green-50 text-green-700 rounded-full flex items-center justify-center mx-auto text-3xl">🛍️</div>
+          <h3 className="font-extrabold text-slate-800 text-lg">Provider Mode/Role Required</h3>
+          {hasProviderRole ? (
+            <>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                You are currently on the <strong>Browser side</strong>. To list repair services, please switch your account mode to <strong>{switchTarget === 'seller' ? 'Seller' : 'Skill & Service Creator'}</strong>.
+              </p>
+              <button
+                onClick={() => switchActiveRole(switchTarget)}
+                className="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-extrabold rounded-xl text-sm transition cursor-pointer shadow-md shadow-green-150"
+              >
+                Switch to {switchTarget === 'seller' ? 'Seller' : 'Skill & Service Creator'} Mode
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                You are browsing as a <strong>Browser</strong>. To list services, add a <strong>Seller</strong> or <strong>Skill & Service Creator</strong> role to your account — no need to create a new account.
+              </p>
+              <button
+                onClick={() => navigate("/profile")}
+                className="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-extrabold rounded-xl text-sm transition cursor-pointer shadow-md shadow-green-150"
+              >
+                Add Role in Profile
+              </button>
+            </>
+          )}
+          <button
+            onClick={() => navigate("/repair")}
+            className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-sm transition cursor-pointer"
           >
             Back to Repair Marketplace
           </button>
@@ -124,11 +172,10 @@ export default function CreateRepairListing() {
                   type="button"
                   key={skill}
                   onClick={() => toggleSkill(skill)}
-                  className={`px-3 py-1.5 rounded-full text-sm font-medium border transition ${
-                    form.skills.includes(skill)
-                      ? "bg-green-600 text-white border-green-600"
-                      : "bg-white text-gray-600 border-gray-300 hover:border-green-400"
-                  }`}
+                  className={`px-3 py-1.5 rounded-full text-sm font-medium border transition ${form.skills.includes(skill)
+                    ? "bg-green-600 text-white border-green-600"
+                    : "bg-white text-gray-600 border-gray-300 hover:border-green-400"
+                    }`}
                 >
                   {skill}
                 </button>

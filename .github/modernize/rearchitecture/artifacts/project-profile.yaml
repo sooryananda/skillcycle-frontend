@@ -1,0 +1,43 @@
+project:
+  scope_path: "."
+  loc: 4300
+  languages: [javascript, jsx, html, css]
+  git: true
+  structure:
+    src: "React app sources: pages, components, context, api, utils (entrypoint: src/main.jsx, App.jsx)"
+    server.js: "development-only Node in-memory server for quick dev tests"
+    package.json: "frontend scripts and dependencies"
+    vite.config.js: "Vite + React + Tailwind config"
+  notes: "Frontend-first repo. No Go backend yet; current server.js is a dev-only in-memory Node server. Goal: implement production-ready Go+Postgres backend and fix frontend to use it."
+
+assessment:
+  change_type: upgrade
+  rationale: |
+    Project currently contains a React frontend and a dev-only Node server. User requested a full production-ready Go + Postgres backend and removal of static demo data. We'll implement backend services, DB schema, auth, and connect frontend to APIs.
+  transformations:
+    - fromStack: frontend-only
+      fromStackVersion: "node/js frontend"
+      toStack: "Go (Gin) + PostgreSQL"
+      toStackVersion: "Go 1.21+, Postgres latest"
+  grouping_needed: false
+  deep_planning: true
+
+progress_sync:
+  run_id: f18c723e-fb70-49be-9edb-ab677d9938e0
+  grouping_mode: none
+  execution_mode: all-at-once
+  plan_start_time: "2026-07-05T12:00:00Z"
+  plan_completed_time: ""
+  execution_start_time: "2026-07-05T21:22:47Z"
+  execution_completed_time: ""
+  validation_start_time: ""
+  validation_completed_time: ""
+  total_phases: 3
+  completed_phases: 0
+  total_modules: 1
+  completed_modules: 0
+  total_tasks: 7
+  completed_tasks: 0
+  total_commits: 0
+  build_verified: false
+  test_verified: false

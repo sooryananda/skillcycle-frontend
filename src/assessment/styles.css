@@ -1,0 +1,585 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg-white: #ffffff;
+  --bg-subtle: #f9fafb; /* Light neutral gray */
+  
+  /* SkillCycle Brand Colors */
+  --primary-green: #00b050; /* Vibrant green from the screenshot */
+  --primary-green-hover: #009644;
+  --primary-green-light: rgba(0, 176, 80, 0.08); /* Minty soft background */
+  --primary-green-dark: #008037; /* Forest green for text contrast */
+  
+  /* Golden Orange Accent (from Logo dot / Chat bot) */
+  --accent-orange: #ff9f0a;
+  --accent-orange-light: rgba(255, 159, 10, 0.08);
+  
+  /* Neutrals */
+  --text-main: #111827; /* Dark charcoal/slate */
+  --text-muted: #4b5563; /* Medium grey */
+  --border-light: #e5e7eb; /* Light border grey */
+  --border-focus: #9ca3af;
+  
+  /* Soft clean shadows */
+  --shadow-clean: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+  
+  /* Fonts */
+  --font-headings: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.skill-assessment-page {
+  margin: 0;
+  background-color: var(--bg-white);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.02) 1.5px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.skill-assessment-page .page-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px 100px;
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skill-assessment-page .page-header {
+  text-align: center;
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+/* Brand Logo Mimic (SkillCycle•) */
+.skill-assessment-page .brand-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-headings);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: var(--primary-green);
+  background: transparent;
+  padding: 0;
+  margin-bottom: 24px;
+  border: none;
+  box-shadow: none;
+}
+
+.skill-assessment-page .brand-tag::after {
+  content: "•";
+  color: var(--accent-orange);
+  margin-left: 2px;
+  font-size: 26px;
+  line-height: 0;
+}
+
+.skill-assessment-page .brand-tag::before {
+  display: none; /* Removed the previous custom icon to match the text-only logo */
+}
+
+.skill-assessment-page .page-title {
+  font-family: var(--font-headings);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1.25;
+  margin: 0 0 16px;
+  color: var(--text-main);
+  letter-spacing: -0.025em;
+}
+
+.skill-assessment-page .page-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.skill-assessment-page .page-main {
+  width: 100%;
+  max-width: 580px;
+}
+
+/* Minimalist Clean Card Design */
+.skill-assessment-page .stall-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 40px 36px;
+  box-shadow: var(--shadow-clean);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Step Indicator Tag (Matching "LOCAL & SUSTAINABLE SUNDAY MARKETS" pill) */
+.skill-assessment-page .stall-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  color: var(--primary-green-dark);
+  background: var(--primary-green-light);
+  border-radius: 100px;
+  padding: 6px 14px;
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+
+.skill-assessment-page .stall-tag::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  background-color: currentColor;
+  mask: url('https://unpkg.com/lucide-static@latest/icons/sprout.svg') no-repeat center / contain;
+  -webkit-mask: url('https://unpkg.com/lucide-static@latest/icons/sprout.svg') no-repeat center / contain;
+  margin-right: 6px;
+}
+
+.skill-assessment-page .step-title {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--text-main);
+  margin: 0 0 24px;
+  letter-spacing: -0.02em;
+}
+
+.skill-assessment-page .option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+/* Highly Rounded Option Chips */
+.skill-assessment-page .chip {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border-light);
+  color: var(--text-muted);
+  border-radius: 100px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skill-assessment-page .chip:hover {
+  background: var(--primary-green-light);
+  border-color: var(--primary-green);
+  color: var(--primary-green-dark);
+}
+
+.skill-assessment-page .chip-selected {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+  color: var(--bg-white);
+  font-weight: 600;
+}
+
+.skill-assessment-page .chip-selected:hover {
+  background: var(--primary-green-hover);
+  border-color: var(--primary-green-hover);
+  color: var(--bg-white);
+}
+
+/* Hobby Input Styling */
+.skill-assessment-page .hobby-input-wrap {
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.skill-assessment-page .hobby-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  border: 1.5px solid var(--border-light);
+  border-radius: 12px;
+  padding: 16px 18px 16px 44px;
+  resize: vertical;
+  background: var(--bg-white);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+  min-height: 100px;
+}
+
+.skill-assessment-page .hobby-input:focus {
+  outline: none;
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 4px rgba(0, 176, 80, 0.12);
+}
+
+.skill-assessment-page .hobby-input-wrap::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 18px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--text-muted);
+  mask: url('https://unpkg.com/lucide-static@latest/icons/pencil.svg') no-repeat center / contain;
+  -webkit-mask: url('https://unpkg.com/lucide-static@latest/icons/pencil.svg') no-repeat center / contain;
+  pointer-events: none;
+  transition: background-color 0.2s ease;
+}
+
+.skill-assessment-page .hobby-input-wrap:focus-within::before {
+  background-color: var(--primary-green);
+}
+
+.skill-assessment-page .hint-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 10px 0 0;
+  line-height: 1.4;
+}
+
+.skill-assessment-page .nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+/* Highly Rounded Buttons */
+.skill-assessment-page .btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 100px;
+  padding: 12px 28px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.skill-assessment-page .btn:active {
+  transform: scale(0.97);
+}
+
+.skill-assessment-page .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primary Button (Matching "Explore Market") */
+.skill-assessment-page .btn-primary {
+  background: var(--primary-green);
+  color: var(--bg-white);
+  box-shadow: 0 4px 12px rgba(0, 176, 80, 0.15);
+}
+
+.skill-assessment-page .btn-primary:hover:not(:disabled) {
+  background: var(--primary-green-hover);
+  box-shadow: 0 6px 18px rgba(0, 176, 80, 0.25);
+  transform: translateY(-1px);
+}
+
+.skill-assessment-page .btn-primary::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  mask: url('https://unpkg.com/lucide-static@latest/icons/arrow-right.svg') no-repeat center / contain;
+  -webkit-mask: url('https://unpkg.com/lucide-static@latest/icons/arrow-right.svg') no-repeat center / contain;
+  transition: transform 0.2s ease;
+}
+
+.skill-assessment-page .btn-primary:hover::after {
+  transform: translateX(3px);
+}
+
+/* Ghost Button (Matching "Start Selling" outline styling) */
+.skill-assessment-page .btn-ghost {
+  background: var(--bg-white);
+  border-color: var(--border-light);
+  color: var(--text-muted);
+}
+
+.skill-assessment-page .btn-ghost:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border-focus);
+  color: var(--text-main);
+}
+
+.skill-assessment-page .btn-ghost::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  mask: url('https://unpkg.com/lucide-static@latest/icons/arrow-left.svg') no-repeat center / contain;
+  -webkit-mask: url('https://unpkg.com/lucide-static@latest/icons/arrow-left.svg') no-repeat center / contain;
+  transition: transform 0.2s ease;
+}
+
+.skill-assessment-page .btn-ghost:hover::before {
+  transform: translateX(-3px);
+}
+
+/* Loading card */
+.skill-assessment-page .loading-card {
+  text-align: center;
+  font-family: var(--font-headings);
+  font-size: 1.15rem;
+  color: var(--primary-green-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 60px 40px !important;
+}
+
+.skill-assessment-page .loading-card p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.skill-assessment-page .loading-card::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 44px;
+  border: 3.5px solid var(--primary-green-light);
+  border-top-color: var(--primary-green);
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Results View */
+.skill-assessment-page .results-wrap {
+  width: 100%;
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skill-assessment-page .results-wrap .stall-tag {
+  color: var(--primary-green-dark);
+  background: var(--primary-green-light);
+}
+
+.skill-assessment-page .results-wrap .stall-tag::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background-color: currentColor;
+  mask: url('https://unpkg.com/lucide-static@latest/icons/sparkles.svg') no-repeat center / contain;
+  -webkit-mask: url('https://unpkg.com/lucide-static@latest/icons/sparkles.svg') no-repeat center / contain;
+  margin-right: 6px;
+}
+
+.skill-assessment-page .results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 24px 0 36px;
+}
+
+/* Result Cards */
+.skill-assessment-page .result-card {
+  display: flex;
+  gap: 20px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: var(--shadow-clean);
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.skill-assessment-page .result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.02);
+  border-color: var(--border-focus);
+}
+
+.skill-assessment-page .result-rank {
+  font-family: var(--font-headings);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--primary-green);
+  min-width: 36px;
+  display: flex;
+  align-items: flex-start;
+  margin-top: 1px;
+}
+
+.skill-assessment-page .result-body {
+  flex: 1;
+}
+
+.skill-assessment-page .result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.skill-assessment-page .result-title {
+  font-family: var(--font-headings);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Orange highlight badge (Matches percent) */
+.skill-assessment-page .match-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--accent-orange-light);
+  color: var(--accent-orange);
+  border: 1px solid rgba(255, 159, 10, 0.15);
+  padding: 4px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.skill-assessment-page .match-badge::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-orange);
+  mask: url('https://unpkg.com/lucide-static@latest/icons/zap.svg') no-repeat center / contain;
+  -webkit-mask: url('https://unpkg.com/lucide-static@latest/icons/zap.svg') no-repeat center / contain;
+}
+
+.skill-assessment-page .result-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 12px 0 16px;
+  line-height: 1.55;
+}
+
+.skill-assessment-page .tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Neutral Clean Tags */
+.skill-assessment-page .mini-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 100px;
+  padding: 4px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.skill-assessment-page .mini-tag::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: currentColor;
+  mask: url('https://unpkg.com/lucide-static@latest/icons/tag.svg') no-repeat center / contain;
+  -webkit-mask: url('https://unpkg.com/lucide-static@latest/icons/tag.svg') no-repeat center / contain;
+}
+
+.skill-assessment-page .retake-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.skill-assessment-page .retake-btn::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  mask: url('https://unpkg.com/lucide-static@latest/icons/rotate-ccw.svg') no-repeat center / contain;
+  -webkit-mask: url('https://unpkg.com/lucide-static@latest/icons/rotate-ccw.svg') no-repeat center / contain;
+  margin-right: 2px;
+  transition: transform 0.4s ease;
+}
+
+.skill-assessment-page .retake-btn:hover::before {
+  transform: rotate(-180deg);
+}
+
+/* Error style tweaks */
+.skill-assessment-page .stall-card h2.step-title {
+  color: var(--accent-orange);
+}
+
+.skill-assessment-page .stall-card p.hint-text {
+  font-size: 0.95rem;
+  margin: 16px 0 24px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 580px) {
+  .skill-assessment-page .page-wrap {
+    padding: 40px 16px 60px;
+  }
+  
+  .skill-assessment-page .page-title {
+    font-size: 2rem;
+  }
+  
+  .skill-assessment-page .stall-card {
+    padding: 32px 20px;
+  }
+  
+  .skill-assessment-page .result-card {
+    padding: 20px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .skill-assessment-page .result-rank {
+    font-size: 1.25rem;
+  }
+}

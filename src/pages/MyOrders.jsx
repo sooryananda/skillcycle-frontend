@@ -1,25 +1,7 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-const mockOrders = [
-  {
-    id: 1,
-    skill_title: "Handmade Terracotta Jewellery",
-    seller_name: "Anitha R",
-    description: "I want a set of terracotta earrings in blue and gold color",
-    budget: 400,
-    deadline: "2026-07-05",
-    status: "pending",
-  },
-  {
-    id: 2,
-    skill_title: "Hand Painted Tote Bags",
-    seller_name: "Priya K",
-    description: "A tote bag with a sunflower design, medium size, natural canvas color",
-    budget: 350,
-    deadline: "2026-07-06",
-    status: "accepted",
-  },
-];
+import { useAuth } from "../context/AuthContext";
+import API from "../api/axios";
 
 const statusConfig = {
   pending: { label: "Pending", color: "bg-yellow-100 text-yellow-700" },
@@ -30,15 +12,36 @@ const statusConfig = {
 
 export default function MyOrders() {
   const navigate = useNavigate();
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchMyOrders = async () => {
+    setLoading(true);
+    try {
+      const res = await API.get("/api/orders/my");
+      setOrders(res.data.orders || []);
+    } catch (err) {
+      console.error("Failed to fetch orders", err);
+      setOrders([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMyOrders();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50">
-
       <div className="max-w-3xl mx-auto px-4 py-8">
         <h2 className="text-2xl font-bold text-gray-800 mb-2">My Orders</h2>
         <p className="text-gray-500 mb-6">Track your custom order requests</p>
 
-        {mockOrders.length === 0 ? (
+        {loading ? (
+          <p className="text-center text-gray-400 py-12">Loading...</p>
+        ) : orders.length === 0 ? (
           <div className="bg-white rounded-2xl shadow p-12 text-center">
             <p className="text-4xl mb-4">📦</p>
             <p className="text-gray-500 mb-4">No orders yet</p>
@@ -51,48 +54,29 @@ export default function MyOrders() {
           </div>
         ) : (
           <div className="space-y-4">
-            {mockOrders.map((order) => (
-              <div
-                key={order.id}
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-5"
-              >
+            {orders.map((order, idx) => (
+              <div key={order.id || idx} className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
                 <div className="flex justify-between items-start mb-3">
                   <div>
-                    <h3 className="font-semibold text-gray-800">
-                      {order.skill_title}
-                    </h3>
-                    <p className="text-sm text-gray-500">by {order.seller_name}</p>
+                    <h3 className="font-semibold text-gray-800">Order {order.listing_id || order.id}</h3>
+                    <p className="text-sm text-gray-500">Order reference: {order.id}</p>
                   </div>
-                  <span className={`text-xs px-3 py-1 rounded-full font-medium ${statusConfig[order.status].color}`}>
-                    {statusConfig[order.status].label}
+                  <span className={`text-xs px-3 py-1 rounded-full font-medium ${statusConfig[order.status]?.color || "bg-slate-100 text-slate-700"}`}>
+                    {statusConfig[order.status]?.label || order.status || "Pending"}
                   </span>
                 </div>
-
-                <p className="text-sm text-gray-600 mb-3">{order.description}</p>
-
-                <div className="flex gap-4 text-sm">
+                <div className="flex gap-4 text-sm text-gray-600">
                   <div>
-                    <span className="text-gray-400">Budget: </span>
-                    <span className="font-medium text-green-600">₹{order.budget}</span>
+                    <span className="font-medium text-gray-700">Price:</span> ₹{order.price}
                   </div>
                   <div>
-                    <span className="text-gray-400">Needed by: </span>
-                    <span className="font-medium text-gray-700">
-                      {new Date(order.deadline).toLocaleDateString("en-IN", {
-                        day: "numeric",
-                        month: "short",
-                      })}
-                    </span>
+                    <span className="font-medium text-gray-700">Method:</span> {order.meeting_method || "Online"}
                   </div>
                 </div>
               </div>
             ))}
           </div>
         )}
-
-        <p className="text-center text-xs text-gray-300 mt-8">
-          Showing sample data — live orders coming soon
-        </p>
       </div>
     </div>
   );

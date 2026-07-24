@@ -1,104 +1,86 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useState } from "react";
+import { Leaf, User, LogOut, Menu, X } from "lucide-react";
 
-const navLinks = {
-  browser: [
-    { label: "Marketplace", path: "/marketplace" },
-    { label: "Repair Services", path: "/repair" },
-    { label: "Skills & Handmade", path: "/skills" },
-    { label: "Market Slots", path: "/slots" },
-    { label: "My Orders", path: "/my-orders" },
-  ],
-  seller: [
-    { label: "Marketplace", path: "/marketplace" },
-    { label: "Skills & Handmade", path: "/skills" },
-    { label: "Market Slots", path: "/slots" },
-    { label: "My Listings", path: "/my-listings" },
-    { label: "My Orders", path: "/my-orders" },
-  ],
-  repair_person: [
-    { label: "Repair Services", path: "/repair" },
-    { label: "Market Slots", path: "/slots" },
-    { label: "My Listings", path: "/my-listings" },
-  ],
-};
-
-export default function Navbar() {
+export default function Navbar({ onMenuToggle, menuOpen }) {
   const navigate = useNavigate();
-  const location = useLocation();
   const { user, logout } = useAuth();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const links = navLinks[user?.role] || navLinks["browser"];
 
   const handleLogout = () => {
     logout();
     navigate("/login");
   };
 
+  // Pages where navbar shows login/register instead of profile/logout
+  const publicPages = ["/", "/login", "/register"];
+  const location = useLocation();
+  const isPublic = publicPages.includes(location.pathname);
+
   return (
-    <nav className="bg-white shadow sticky top-0 z-40">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-        <button
-          onClick={() => navigate("/dashboard")}
-          className="text-xl font-bold text-green-700"
-        >
-          SkillCycle
-        </button>
-
-        {/* Desktop links */}
-        {user && (
-          <div className="hidden md:flex items-center gap-1">
-            {links.map((link) => (
-              <button
-                key={link.path}
-                onClick={() => navigate(link.path)}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
-                  location.pathname === link.path
-                    ? "bg-green-50 text-green-700"
-                    : "text-gray-600 hover:text-green-600 hover:bg-gray-50"
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
+    <nav className="bg-gray-700 backdrop-blur-xl border-b border-white/10 sticky top-0 z-50 h-14 flex items-center px-4 justify-between shadow-sm">
+      
+      {/* Left — hamburger (mobile, only when logged in) + Logo */}
+      <div className="flex items-center gap-3">
+        {user && !isPublic && (
+          <button
+            onClick={onMenuToggle}
+            className="md:hidden w-8 h-8 flex items-center justify-center text-slate-400 hover:bg-white/5 hover:text-green-100 rounded-lg transition-transform duration-200 hover:scale-105"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         )}
-
-        {/* Right side */}
-        {user ? (
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => navigate("/profile")}
-              className="hidden md:flex items-center gap-2 text-sm text-gray-600 hover:text-green-600"
-            >
-              <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-700 font-bold text-sm">
-                {user.name?.charAt(0).toUpperCase()}
-              </div>
-            </button>
-            <button
-              onClick={handleLogout}
-              className="text-sm bg-red-50 text-red-500 px-3 py-1.5 rounded-lg hover:bg-red-100 transition"
-            >
-              Logout
-            </button>
+        <button
+          onClick={() => navigate(user ? "/dashboard" : "/")}
+          className="flex items-center gap-2 transition-transform duration-200 hover:scale-[1.02]"
+        >
+          <div className="w-7 h-7 bg-linear-to-br from-green-400 to-green-700 rounded-lg flex items-center justify-center shadow-[0_0_18px_rgba(181,255,208,0.16)]">
+            <Leaf className="w-4 h-4 text-[#f7fffa]" />
           </div>
-        ) : (
-          <div className="flex gap-2">
+          <span className="text-green-50 font-black text-lg tracking-tight">
+            SkillCycle
+          </span>
+        </button>
+      </div>
+
+      {/* Right */}
+      <div className="flex items-center gap-2">
+        {isPublic || !user ? (
+          // Public nav — login and register
+          <>
             <button
               onClick={() => navigate("/login")}
-              className="text-sm text-gray-600 hover:text-green-600 px-3 py-1.5"
+              className="text-sm font-semibold text-slate-300 hover:text-green-100 px-3 py-1.5 transition-colors"
             >
               Login
             </button>
             <button
               onClick={() => navigate("/register")}
-              className="text-sm bg-green-600 text-white px-3 py-1.5 rounded-lg hover:bg-green-700"
+              className="text-sm font-bold bg-linear-to-r from-green-400 to-green-600 text-[#f7fffa] px-4 py-1.5 rounded-xl hover:brightness-110 transition-transform duration-200 hover:scale-[1.02]"
             >
               Register
             </button>
-          </div>
+          </>
+        ) : (
+          // Logged in nav — profile + logout only
+          <>
+            <button
+              onClick={() => navigate("/profile")}
+              className="flex items-center gap-2 text-sm text-slate-300 hover:text-green-100 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors duration-200"
+            >
+              <div className="w-7 h-7 bg-green-100 rounded-full flex items-center justify-center text-green-900 font-bold text-xs uppercase shadow-[0_0_14px_rgba(181,255,208,0.12)]">
+                {user.name?.charAt(0)}
+              </div>
+              <span className="hidden sm:block font-medium">{user.name}</span>
+            </button>
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-1.5 text-sm font-semibold text-rose-300 hover:bg-rose-500/10 px-3 py-1.5 rounded-xl transition-colors duration-200"
+            >
+              <LogOut className="w-4 h-4" />
+              <span className="hidden sm:block">Logout</span>
+            </button>
+          </>
         )}
       </div>
     </nav>

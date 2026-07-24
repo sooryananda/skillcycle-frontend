@@ -1,10 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import API from "../api/axios";
 
 export default function BookSlot() {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, activeRole, switchActiveRole } = useAuth();
+  const isBrowserOnly = activeRole === 'browser';
+  const hasProviderRole = (user?.role && user.role !== 'browser') || (user?.secondary_role && user.secondary_role !== '');
+  const switchTarget = user?.role !== 'browser' ? user?.role : user?.secondary_role;
+
   const [form, setForm] = useState({
     market_date: "",
     location: "",
@@ -17,11 +22,14 @@ export default function BookSlot() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO: replace with real API call when Member 3 builds backend
-    console.log("Slot booking to submit:", form);
-    setSubmitted(true);
+    try {
+      await API.post("/api/slots", form);
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Booking error:", err);
+    }
   };
 
   if (submitted) {
@@ -41,6 +49,48 @@ export default function BookSlot() {
             className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
           >
             View Market Slots
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (isBrowserOnly) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+        <div className="bg-white rounded-3xl p-8 border border-gray-200 max-w-md w-full text-center space-y-5 shadow-lg">
+          <div className="w-16 h-16 bg-green-50 text-green-700 rounded-full flex items-center justify-center mx-auto text-3xl">🛍️</div>
+          <h3 className="font-extrabold text-slate-800 text-lg">Seller/Provider Mode Required</h3>
+          {hasProviderRole ? (
+            <>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                You are currently on the <strong>Browser side</strong>. To book a market slot, please switch your account mode to <strong>{switchTarget === 'seller' ? 'Seller' : 'Skill & Service Creator'}</strong>.
+              </p>
+              <button
+                onClick={() => switchActiveRole(switchTarget)}
+                className="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-extrabold rounded-xl text-sm transition cursor-pointer shadow-md shadow-green-150"
+              >
+                Switch to {switchTarget === 'seller' ? 'Seller' : 'Skill & Service Creator'} Mode
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                You are browsing as a <strong>Browser</strong>. To book a market slot/stall, add a <strong>Seller</strong> role to your account — no need to create a new account.
+              </p>
+              <button
+                onClick={() => navigate("/profile")}
+                className="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-extrabold rounded-xl text-sm transition cursor-pointer shadow-md shadow-green-150"
+              >
+                Add Seller Role in Profile
+              </button>
+            </>
+          )}
+          <button
+            onClick={() => navigate("/slots")}
+            className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold rounded-xl text-sm transition cursor-pointer"
+          >
+            Back to Slots
           </button>
         </div>
       </div>
@@ -71,10 +121,10 @@ export default function BookSlot() {
                 className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"
               >
                 <option value={user.role}>
-                  {user.role === "seller" ? "Seller" : "Repair Person"}
+                  {user.role === "seller" ? "Seller" : user.role === "browser" ? "Browser" : "Skill & Service Creator"}
                 </option>
                 <option value={user.secondary_role}>
-                  {user.secondary_role === "seller" ? "Seller" : "Repair Person"}
+                  {user.secondary_role === "seller" ? "Seller" : user.secondary_role === "browser" ? "Browser" : "Skill & Service Creator"}
                 </option>
               </select>
             </div>

@@ -14,8 +14,11 @@ import {
   BarChart2,
 } from "lucide-react";
 
+import { Search } from "lucide-react";
+
 const browserLinks = [
   { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+  { label: "Semantic Search", icon: Search, path: "/search" },
   { label: "Market Intelligence", icon: BarChart2, path: "/demand" },
   { label: "Marketplace", icon: ShoppingBag, path: "/marketplace" },
   { label: "Available Repair", icon: Wrench, path: "/repair" },
@@ -71,7 +74,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
       {/* Sidebar panel */}
       <aside
         className={`
-          fixed top-14 left-0 h-[calc(100vh-56px)] w-56 bg-slate-950/70 backdrop-blur-xl border-r border-white/10
+          fixed top-14 left-0 h-[calc(100vh-56px)] w-56 bg-green-950 backdrop-blur-xl border-r border-white/10
           z-40 flex flex-col transition-transform duration-200 shadow-[inset_-1px_0_0_rgba(181,255,208,0.04)]
           ${mobileOpen ? "translate-x-0" : "-translate-x-full"}
           md:translate-x-0 md:static md:h-auto md:z-auto

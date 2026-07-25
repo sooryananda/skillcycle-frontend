@@ -709,8 +709,6 @@ function RepairDashboard({ user }) {
         </div>
       </div>
 
-      {/* Demand Pulse */}
-      <DemandPulse compact /> 
 
       {/* Tips */}
       <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5">

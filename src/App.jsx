@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { useState } from "react";
+import SemanticSearch from "./pages/SemanticSearch";
 
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
@@ -79,6 +80,7 @@ function Layout() {
             <Route path="/help" element={<ProtectedRoute><NotFound /></ProtectedRoute>} />
             <Route path="/demand" element={<ProtectedRoute><MarketIntelligence /></ProtectedRoute>} />
             <Route path="/my-repair-listings" element={<ProtectedRoute><MyRepairListings /></ProtectedRoute>} />
+            <Route path="/search" element={<ProtectedRoute><SemanticSearch /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

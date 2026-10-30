@@ -18,7 +18,7 @@ export default function Navbar({ onMenuToggle, menuOpen }) {
   const isPublic = publicPages.includes(location.pathname);
 
   return (
-    <nav className="bg-gray-700 backdrop-blur-xl border-b border-white/10 sticky top-0 z-50 h-14 flex items-center px-4 justify-between shadow-sm">
+    <nav className="bg-white border-gray-150 backdrop-blur-xl border-b border-white/10 sticky top-0 z-50 h-14 flex items-center px-4 justify-between shadow-sm">
       
       {/* Left — hamburger (mobile, only when logged in) + Logo */}
       <div className="flex items-center gap-3">
@@ -37,7 +37,7 @@ export default function Navbar({ onMenuToggle, menuOpen }) {
           <div className="w-7 h-7 bg-linear-to-br from-green-400 to-green-700 rounded-lg flex items-center justify-center shadow-[0_0_18px_rgba(181,255,208,0.16)]">
             <Leaf className="w-4 h-4 text-[#f7fffa]" />
           </div>
-          <span className="text-green-50 font-black text-lg tracking-tight">
+          <span className="text-green-800 font-black text-lg tracking-tight">
             SkillCycle
           </span>
         </button>
@@ -50,7 +50,7 @@ export default function Navbar({ onMenuToggle, menuOpen }) {
           <>
             <button
               onClick={() => navigate("/login")}
-              className="text-sm font-semibold text-slate-300 hover:text-green-100 px-3 py-1.5 transition-colors"
+              className="text-sm font-semibold text-green-900 hover:text-green-600 px-3 py-1.5 transition-colors"
             >
               Login
             </button>
